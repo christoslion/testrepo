@@ -25,7 +25,7 @@ public final class Net {
 
     /** C2S: "I'm in, send me the world's assets". */
     public record ReadyPayload() implements CustomPacketPayload {
-        public static final CustomPacketPayload.Type<ReadyPayload> TYPE = new CustomPacketPayload.Type<>(id("ready"));
+        public static final CustomPacketPayload.Type<ReadyPayload> TYPE = new CustomPacketPayload.Type<>(Net.id("ready"));
         public static final StreamCodec<FriendlyByteBuf, ReadyPayload> CODEC = StreamCodec.unit(new ReadyPayload());
 
         @Override
@@ -35,7 +35,7 @@ public final class Net {
     /** S2C: the server's settings. */
     public record HelloPayload(boolean textures, boolean sounds, int maxSoundBytes, boolean canSubmit,
                                boolean allowOverwrite) implements CustomPacketPayload {
-        public static final CustomPacketPayload.Type<HelloPayload> TYPE = new CustomPacketPayload.Type<>(id("hello"));
+        public static final CustomPacketPayload.Type<HelloPayload> TYPE = new CustomPacketPayload.Type<>(Net.id("hello"));
         public static final StreamCodec<FriendlyByteBuf, HelloPayload> CODEC = StreamCodec.of(
                 (buf, p) -> {
                     buf.writeBoolean(p.textures());
@@ -52,7 +52,7 @@ public final class Net {
 
     /** Both directions: one 16x16 texture (256 ARGB ints). */
     public record TexPayload(String id, int[] px) implements CustomPacketPayload {
-        public static final CustomPacketPayload.Type<TexPayload> TYPE = new CustomPacketPayload.Type<>(id("tex"));
+        public static final CustomPacketPayload.Type<TexPayload> TYPE = new CustomPacketPayload.Type<>(Net.id("tex"));
         public static final StreamCodec<FriendlyByteBuf, TexPayload> CODEC = StreamCodec.of(
                 (buf, p) -> {
                     buf.writeUtf(p.id());
@@ -74,7 +74,7 @@ public final class Net {
 
     /** Both directions: one chunk of a recorded sound. */
     public record SndPayload(String id, int total, int offset, byte[] chunk) implements CustomPacketPayload {
-        public static final CustomPacketPayload.Type<SndPayload> TYPE = new CustomPacketPayload.Type<>(id("snd"));
+        public static final CustomPacketPayload.Type<SndPayload> TYPE = new CustomPacketPayload.Type<>(Net.id("snd"));
         public static final StreamCodec<FriendlyByteBuf, SndPayload> CODEC = StreamCodec.of(
                 (buf, p) -> {
                     buf.writeUtf(p.id());
@@ -90,7 +90,7 @@ public final class Net {
 
     /** S2C: initial sync finished. */
     public record DonePayload() implements CustomPacketPayload {
-        public static final CustomPacketPayload.Type<DonePayload> TYPE = new CustomPacketPayload.Type<>(id("done"));
+        public static final CustomPacketPayload.Type<DonePayload> TYPE = new CustomPacketPayload.Type<>(Net.id("done"));
         public static final StreamCodec<FriendlyByteBuf, DonePayload> CODEC = StreamCodec.unit(new DonePayload());
 
         @Override

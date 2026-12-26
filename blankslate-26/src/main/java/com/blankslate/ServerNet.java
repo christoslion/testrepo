@@ -41,7 +41,7 @@ public final class ServerNet {
     }
 
     private static boolean mayContribute(ServerPlayer player, BlankSlateConfig c) {
-        return c.submitPermissionLevel <= 0 || player.hasPermissions(c.submitPermissionLevel);
+        return c.submitPermissionLevel <= 0 || player.permissions().hasPermission(new net.minecraft.server.permissions.Permission.HasCommandLevel(net.minecraft.server.permissions.PermissionLevel.byId(c.submitPermissionLevel)));
     }
 
     // ---- join sync ----

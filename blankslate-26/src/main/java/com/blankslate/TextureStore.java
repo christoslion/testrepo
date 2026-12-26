@@ -55,7 +55,7 @@ public final class TextureStore {
     public static void tickReload(Minecraft mc) {
         if (reloadDelay < 0) return;
         if (reloadDelay > 0) { reloadDelay--; return; }
-        if (mc.getOverlay() != null) return;                    // still loading
+        if (mc.gui.overlay() != null) return;                    // still loading
         if (mc.gui.screen() instanceof DrawScreen) return;      // don't freeze the game mid-drawing
         reloadDelay = -1;
         if (builtVersion != version) mc.reloadResourcePacks();

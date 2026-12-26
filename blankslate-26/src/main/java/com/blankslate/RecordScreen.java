@@ -88,7 +88,7 @@ public class RecordScreen extends Screen {
         if (data == null) return;
         SoundStore.submit(soundId, data);
         Prompts.soundCooldown = 30;
-        minecraft.setScreen(null);
+        minecraft.gui.setScreen(null);
     }
 
     @Override
@@ -96,12 +96,15 @@ public class RecordScreen extends Screen {
         if (state == State.RECORDING) recorder.stop();
         Prompts.SKIPPED_SOUNDS.add(soundId); // silent for the rest of this session
         Prompts.soundCooldown = 30;
-        minecraft.setScreen(null);
+        minecraft.gui.setScreen(null);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(gfx, mouseX, mouseY, partialTick); // background + widgets
+    public void extractRenderState(GuiGraphicsExtractor gfx) {
+        int mouseX = gfx.mouseX();
+        int mouseY = gfx.mouseY();
+        float partialTick = gfx.partialTicks();
+        super.extractRenderState(gfx); // background + widgets
         int cx = width / 2;
         int y = height / 2 - 50;
         gfx.centeredText(font, Component.literal("The game needs a sound:"), cx, y, 0xFFAAAAAA);

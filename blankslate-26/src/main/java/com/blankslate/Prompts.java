@@ -1,9 +1,9 @@
 package com.blankslate;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
@@ -42,15 +42,15 @@ public final class Prompts {
     public static void onBlockMined(BlockState state) {
         if (!Features.textures() || !Features.canSubmit()) return;
         Minecraft mc = Minecraft.getInstance();
-        BlockStateModel model = mc.getBlockRenderer().getBlockModel(state);
+        BlockStateModel model = mc.getModelManager().getBlockStateModelSet().get(state);
 
         Set<Identifier> ids = new LinkedHashSet<>();
         ids.add(model.particleIcon().contents().name());
-        List<BlockModelPart> parts = new ArrayList<>();
+        List<BlockStateModelPart> parts = new ArrayList<>();
         model.collectParts(RandomSource.create(42L), parts);
         List<Direction> faces = new ArrayList<>(List.of(Direction.values()));
         faces.add(null);
-        for (BlockModelPart part : parts)
+        for (BlockStateModelPart part : parts)
             for (Direction face : faces)
                 for (BakedQuad quad : part.getQuads(face))
                     ids.add(quad.sprite().contents().name());
@@ -88,13 +88,13 @@ public final class Prompts {
             }
         }
         if (toDraw != null) {
-            mc.setScreen(new DrawScreen(toDraw));
+            mc.gui.setScreen(new DrawScreen(toDraw));
             return;
         }
 
         if (soundCooldown > 0) { soundCooldown--; return; }
         Identifier snd = SOUND_QUEUE.poll();
-        if (snd != null && !SoundStore.has(snd)) mc.setScreen(new RecordScreen(snd));
+        if (snd != null && !SoundStore.has(snd)) mc.gui.setScreen(new RecordScreen(snd));
     }
 
     static String prettyName(Identifier id) {

@@ -98,7 +98,7 @@ public class DrawScreen extends Screen {
     }
 
     private void finish() {
-        minecraft.setScreen(null);
+        minecraft.gui.setScreen(null);
         if (savedAny) TextureStore.requestReload(2); // rebuilds the block atlas with the new drawings
     }
 
@@ -176,8 +176,11 @@ public class DrawScreen extends Screen {
 
     // ---- drawing (retained mode: we "extract" what to draw) ----
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(gfx, mouseX, mouseY, partialTick); // background + widgets
+    public void extractRenderState(GuiGraphicsExtractor gfx) {
+        int mouseX = gfx.mouseX();
+        int mouseY = gfx.mouseY();
+        float partialTick = gfx.partialTicks();
+        super.extractRenderState(gfx); // background + widgets
 
         String name = Prompts.prettyName(queue.get(index));
         boolean taken = Features.isShared() && !Features.allowsOverwrite() && TextureStore.has(queue.get(index));
