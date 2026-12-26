@@ -78,7 +78,7 @@ public final class Prompts {
     }
 
     public static void tick(Minecraft mc) {
-        if (mc.level == null || mc.player == null || mc.gui.screen() != null) return;
+        if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.gui.overlay() != null) return;
 
         List<Identifier> toDraw = null;
         synchronized (TEXTURE_QUEUE) {

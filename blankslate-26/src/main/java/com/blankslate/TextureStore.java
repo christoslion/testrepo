@@ -56,7 +56,7 @@ public final class TextureStore {
         if (reloadDelay < 0) return;
         if (reloadDelay > 0) { reloadDelay--; return; }
         if (mc.gui.overlay() != null) return;                    // still loading
-        if (mc.gui.screen() instanceof DrawScreen) return;      // don't freeze the game mid-drawing
+        if (mc.gui.screen() instanceof DrawScreen || mc.gui.screen() instanceof RecordScreen) return; // a reload blocks clicks
         reloadDelay = -1;
         if (builtVersion != version) mc.reloadResourcePacks();
     }

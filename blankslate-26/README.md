@@ -4,7 +4,7 @@ Starts silent and all-white. Every block texture and every sound is made by the 
 
 - Mine a block -> a 16x16 pixel editor opens for each untextured sprite that block uses.
   OK -> everyone's textures update (the game reloads resources for a moment).
-- Whenever the game wants a sound nobody has recorded yet, a mic screen opens (silence is trimmed).
+- Animal and player sounds nobody has recorded yet open a mic screen (silence is trimmed). All other sounds play normally.
 - Skip / Esc leaves that texture white / that sound silent until you rejoin.
 
 ## Multiplayer

@@ -1,5 +1,6 @@
 package com.blankslate;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
@@ -136,11 +137,11 @@ public class DrawScreen extends Screen {
         int gy = (int) Math.floor((my - cy) / cell);
         if (gx < 0 || gy < 0 || gx > 15 || gy > 15) return false;
         int i = gy * 16 + gx;
-        if (button == 1) { // right click = eyedropper
+        if (button == InputConstants.MOUSE_BUTTON_RIGHT) { // right click = eyedropper
             if ((px[i] >>> 24) != 0) { color = px[i]; syncSliders(); }
             return true;
         }
-        if (button != 0) return false;
+        if (button != InputConstants.MOUSE_BUTTON_LEFT) return false;
         switch (tool) {
             case PENCIL -> px[i] = color;
             case ERASER -> px[i] = 0;
