@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "blankslate",
+  "version": "${version}",
+  "name": "Blank Slate",
+  "description": "Start with a silent, all-white world. Draw every block texture and record every sound yourself - shared with everyone on the server.",
+  "authors": ["you"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.blankslate.BlankSlate"],
+    "client": ["com.blankslate.BlankSlateClient"]
+  },
+  "mixins": ["blankslate.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": ">=26.4 <27",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
