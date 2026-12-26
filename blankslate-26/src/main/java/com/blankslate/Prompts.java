@@ -45,7 +45,7 @@ public final class Prompts {
         BlockStateModel model = mc.getModelManager().getBlockStateModelSet().get(state);
 
         Set<Identifier> ids = new LinkedHashSet<>();
-        ids.add(model.particleIcon().contents().name());
+        ids.add(model.particleMaterial().sprite().contents().name());
         List<BlockStateModelPart> parts = new ArrayList<>();
         model.collectParts(RandomSource.create(42L), parts);
         List<Direction> faces = new ArrayList<>(List.of(Direction.values()));
@@ -53,7 +53,7 @@ public final class Prompts {
         for (BlockStateModelPart part : parts)
             for (Direction face : faces)
                 for (BakedQuad quad : part.getQuads(face))
-                    ids.add(quad.sprite().contents().name());
+                    ids.add(quad.materialInfo().sprite().contents().name());
 
         synchronized (TEXTURE_QUEUE) {
             for (Identifier id : ids)
