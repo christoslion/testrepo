@@ -52,19 +52,25 @@ public final class SoundGate {
         if (last != null && now - last < 40) return true; // avoid machine-gunning identical sounds
 
         Minecraft mc = Minecraft.getInstance();
-        // Vanilla normally does this inside play(), which we cancel. Without it getVolume()/getPitch() crash.
-        s.resolve(mc.getSoundManager());
-        float vol = s.getVolume()
+        // A sound that vanilla never started has no volume or pitch yet, and asking for them throws.
+        // Fall back to normal volume and pitch so it can't crash or kick you.
+        float base = 1f, pitch = 1f;
+        try {
+            base = s.getVolume();
+            pitch = s.getPitch();
+        } catch (NullPointerException ignored) {
+        }
+        float vol = base
                 * mc.options.getSoundSourceVolume(s.getSource())
                 * mc.options.getSoundSourceVolume(SoundSource.MASTER);
 
         if (!s.isRelative() && s.getAttenuation() == SoundInstance.Attenuation.LINEAR && mc.player != null) {
             Vec3 ear = mc.player.getEyePosition();
             double dist = ear.distanceTo(new Vec3(s.getX(), s.getY(), s.getZ()));
-            double range = 16.0 * Math.max(1f, s.getVolume());
+            double range = 16.0 * Math.max(1f, base);
             vol *= (float) Math.max(0.0, 1.0 - dist / range);
         }
-        SoundPlayer.play(pcm, vol, s.getPitch());
+        SoundPlayer.play(pcm, vol, pitch);
         return true;
     }
 }
