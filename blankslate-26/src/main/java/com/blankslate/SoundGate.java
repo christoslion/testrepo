@@ -53,7 +53,7 @@ public final class SoundGate {
 
         Minecraft mc = Minecraft.getInstance();
         // Vanilla normally does this inside play(), which we cancel. Without it getVolume()/getPitch() crash.
-        s.getOrResolve(mc.getSoundManager());
+        s.resolve(mc.getSoundManager());
         float vol = s.getVolume()
                 * mc.options.getSoundSourceVolume(s.getSource())
                 * mc.options.getSoundSourceVolume(SoundSource.MASTER);
