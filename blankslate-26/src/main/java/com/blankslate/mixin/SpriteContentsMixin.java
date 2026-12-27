@@ -19,7 +19,12 @@ public abstract class SpriteContentsMixin {
     @Shadow
     public abstract Identifier name();
 
-    @Inject(method = "<init>", at = @At("RETURN"))
+    // SpriteContents has two constructors. A bare "<init>" only hooks the first (short) one, which block
+    // textures never go through. Name the long one, which the game uses and the short one calls.
+    @Inject(method = "<init>(Lnet/minecraft/resources/Identifier;"
+            + "Lnet/minecraft/client/resources/metadata/animation/FrameSize;"
+            + "Lcom/mojang/blaze3d/platform/NativeImage;"
+            + "Ljava/util/Optional;Ljava/util/List;Ljava/util/Optional;)V", at = @At("RETURN"))
     private void blankslate$repaint(CallbackInfo ci) {
         TextureStore.applyTo(this.name(), this.originalImage);
     }
